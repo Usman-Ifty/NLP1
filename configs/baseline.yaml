@@ -1,0 +1,28 @@
+seed: 42
+data:
+  pairs_path: data/processed/pairs.jsonl
+  spm_dir: artifacts/spm
+  split:
+    train: 0.5
+    val: 0.25
+    test: 0.25
+tokenizer:
+  type: sentencepiece
+  model_type: bpe
+  vocab_size: 8000
+  character_coverage: 0.9995
+model:
+  embedding_dim: 256
+  hidden_size: 512
+  encoder_layers: 2
+  decoder_layers: 4
+  dropout: 0.3
+training:
+  batch_size: 64
+  max_epochs: 20
+  learning_rate: 0.001
+  clip_grad_norm: 1.0
+  label_smoothing: 0.1
+  teacher_forcing: 0.5
+  save_dir: runs/baseline
+
